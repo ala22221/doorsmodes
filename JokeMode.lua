@@ -13,8 +13,8 @@ end
 print("Joke Mode Version 0.1 Executed Successfully!")
 caption("Joke Mode Version 0.1 Executed Successfully!", true)
 
--- obviously smites you if the room aint room 1
-if latestroom.Value ~= 1 then
+-- obviously smites you if the room aint room 0
+if latestroom.Value ~= 0 then
     Killem()
 end
 
