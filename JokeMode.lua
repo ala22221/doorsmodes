@@ -1,14 +1,16 @@
 local Plr = game.Players.LocalPlayer
-local latestroom = game.ReplicatedStorage.GameData.LatestRoom.Value
-local captionuimodule = require(game:GetService("Players").LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game)
+local latestroom = game.ReplicatedStorage.GameData.LatestRoom
+local caption = require(game:GetService("Players").LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption
 -- start of code!
 local function Killem()
   Plr.Character.Humanoid:TakeDamage(NaN)
 end
 print("Joke Mode Version 0.1 Executed Successfully!")
-captionuimodule.caption("Joke Mode Version 0.1 Executed Successfully!", true)
+caption("Joke Mode Version 0.1 Executed Successfully!", true)
 if latestroom > 0 then
   Killem()
+
+task.spawn(function()
 -- deepth spawn
 while true do
   wait(60)
@@ -16,7 +18,7 @@ while true do
   loadstring(game:HttpGet("https://raw.githubusercontent.com/ala22221/Entities/refs/heads/main/Deepth.lua"))()
 else
   warn("Something went wrong!")
-  captionuimodule.caption("Something went wrong!", true)
+  caption("Something went wrong!", true)
 end
 -- a-59 spawn
 while true do
@@ -25,6 +27,6 @@ while true do
   loadstring(game:HttpGet("https://raw.githubusercontent.com/ala22221/Entities/refs/heads/main/A-59.lua"))()
 else
   warn("Something went wrong!")
-  captionuimodule.caption("Something went wrong!", true)
+  caption("Something went wrong!", true)
 end
 -- hey skid, did ya know the code for this shit is simple
