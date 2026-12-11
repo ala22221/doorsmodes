@@ -2,6 +2,7 @@
 local Plr = game:GetService("Players").LocalPlayer
 local latestroom = game.ReplicatedStorage.GameData.LatestRoom
 local caption = require(Plr.PlayerGui.MainUI.Initiator.Main_Game).caption
+
 -- start of code
 local function Killem()
     Plr.Character.Humanoid:TakeDamage(math.huge)
@@ -10,9 +11,10 @@ end
 print("Joke Mode Version 0.1 Executed Successfully!")
 caption("Joke Mode Version 0.1 Executed Successfully!", true)
 
-if latestroom.Value > 0 then
+if latestroom.Value >= 0 then
     Killem()
---depthspawn
+
+    -- depth spawn
     task.spawn(function()
         while true do
             task.wait(60)
@@ -20,7 +22,8 @@ if latestroom.Value > 0 then
             loadstring(game:HttpGet("https://raw.githubusercontent.com/ala22221/Entities/refs/heads/main/Deepth.lua"))()
         end
     end)
---a59spawn
+
+    -- a59 spawn
     while true do
         task.wait(120)
         latestroom.Changed:Wait()
@@ -30,4 +33,5 @@ else
     warn("Something went wrong!")
     caption("Something went wrong!", true)
 end
--- hey skids the code for thsi shit is simple asf
+
+-- hey skids the code for this shit is simple asf
