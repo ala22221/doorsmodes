@@ -11,7 +11,7 @@ end
 print("Joke Mode Version 0.1 Executed Successfully!")
 caption("Joke Mode Version 0.1 Executed Successfully!", true)
 
-if latestroom.Value >= 1 then
+if latestroom.Value >= 2 then
     Killem()
     game:GetService("ReplicatedStorage").GameStats["Player_".. game.Players.LocalPlayer.Name].Total.DeathCause.Value = "Execute At Door 1!"
 
