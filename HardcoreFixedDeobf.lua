@@ -4413,9 +4413,19 @@ function dread()
                 local tween2 = game:GetService("TweenService"):Create(currentCamera, TweenInfo.new(0.2, Enum.EasingStyle.Sine, Enum.EasingDirection.In), {CFrame = CFrame.lookAt(cframe2.p, cframe.Position)})
                 tween2:Play()
                 wait(0.15)
-                local clone = instance5:Clone()
-                c = clone
-                c:Play()
+                local clone = instance5 and instance5:Clone()
+if clone and clone.SoundId ~= "" then
+    c = clone
+    clone.Name = "RIPOFFYOURSKIN"
+    clone.Parent = game:GetService("SoundService")
+    clone:Play()
+
+    clone.Ended:Connect(function()
+        clone:Destroy()
+    end)
+else
+    warn("[Hardcore] Dread kill sound is unavailable.")
+                        end
                 tween2:Pause()
                 for _, descendant in pairs(workspace:GetDescendants()) do
                     if descendant.ClassName == "ParticleEmitter" then
