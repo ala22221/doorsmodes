@@ -10,6 +10,7 @@ print("Joke Mode Version 0.1 Executed Successfully!")
 caption("Joke Mode Version 0.1 Executed Successfully!", true)
 -- obviously smites you if the room aint room 0
 if latestroom.Value ~= 0 then
+    game.ReplicatedStorage.GameStats["Player_"..Plr.Name].Total.DeathCause.Value = "Execute At Door 1 Bro"
     Killem()
 end
 -- Deepth
