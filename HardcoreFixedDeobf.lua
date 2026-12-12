@@ -1,44 +1,55 @@
--- Hardcore Mode achievement notification helper.
+-- Hardcore Mode achievement notification helper (ModuleScript method).
 local function FireHardcoreAchievement()
     local env = getgenv()
     local badgeId = tonumber(env.BadgeId)
+
     if not badgeId then
         warn("[Hardcore] Achievement skipped: BadgeId is missing")
         return
     end
 
-    local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("RemotesFolder")
-    local event = remotes and remotes:FindFirstChild("AchievementUnlock")
-    if not event then
-        warn("[Hardcore] Missing ReplicatedStorage.RemotesFolder.AchievementUnlock")
+    local player = game:GetService("Players").LocalPlayer
+    local replicatedStorage = game:GetService("ReplicatedStorage")
+
+    local mainGame = player
+        and player:FindFirstChild("PlayerGui")
+        and player.PlayerGui:FindFirstChild("MainUI")
+        and player.PlayerGui.MainUI:FindFirstChild("Initiator")
+        and player.PlayerGui.MainUI.Initiator:FindFirstChild("Main_Game")
+
+    local remoteListener = mainGame
+        and mainGame:FindFirstChild("RemoteListener")
+
+    local modules = remoteListener
+        and remoteListener:FindFirstChild("Modules")
+
+    local achievementModule = modules
+        and modules:FindFirstChild("AchievementUnlock")
+
+    if not achievementModule then
+        warn("[Hardcore] AchievementUnlock ModuleScript missing")
         return
     end
 
-    local data = {
-        BadgeId = badgeId,
-        ComingSoon = false,
-        Reason = tostring(env.Reason or ""),
-        Order = 70,
-        AutoCheck = false,
-        Hidden = 0,
-        Secret = false,
-        Title = tostring(env.Title or "Achievement"),
-        Image = "rbxthumb://type=BadgeIcon&id=" .. tostring(badgeId) .. "&w=150&h=150",
-        Name = "HardcoreAchievement" .. tostring(badgeId),
-        Category = "Entities",
-        Desc = tostring(env.Description or ""),
-        Legacy = false,
-        Theme = "RareEncounter",
-        Meta = false,
-    }
-
     local ok, err = pcall(function()
-        firesignal(event.OnClientEvent, data)
+        local unlock = require(achievementModule)
+        local achievements = require(replicatedStorage:WaitForChild("Achievements"))
+
+        for _, achievement in pairs(achievements) do
+            achievement.Title = env.Title or "Achievement"
+            achievement.Desc = env.Description or ""
+            achievement.Reason = env.Reason or ""
+            achievement.BadgeId = badgeId
+            achievement.Category = env.Category or 10
+        end
+
+        unlock(nil, "Join")
     end)
+
     if not ok then
-        warn("[Hardcore] Achievement notification failed: " .. tostring(err))
+        warn("[Hardcore] Achievement unlock failed: " .. tostring(err))
     end
-end
+  end
 
 -- Decompiled from MoonSec V3 (bytecode -> unluac -> beautifier)
 -- By ZeroVector101
