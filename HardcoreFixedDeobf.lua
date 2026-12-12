@@ -1,10 +1,9 @@
--- Hardcore Mode achievement notification helper (ModuleScript method).
 local function FireHardcoreAchievement()
     local env = getgenv()
     local badgeId = tonumber(env.BadgeId)
 
     if not badgeId then
-        warn("[Hardcore] Achievement skipped: BadgeId is missing")
+        warn("Achievement skipped, BadgeId is missing")
         return
     end
 
@@ -27,7 +26,7 @@ local function FireHardcoreAchievement()
         and modules:FindFirstChild("AchievementUnlock")
 
     if not achievementModule then
-        warn("[Hardcore] AchievementUnlock ModuleScript missing")
+        warn("AchievementUnlock ModuleScript missing")
         return
     end
 
@@ -47,7 +46,7 @@ local function FireHardcoreAchievement()
     end)
 
     if not ok then
-        warn("[Hardcore] Achievement unlock failed: " .. tostring(err))
+        warn("Achievement unlock failed: " .. tostring(err))
     end
   end
 
@@ -136,7 +135,7 @@ end
 updt()
 -- Sound downloads are optional: a failed download must not stop the whole script.
 local function reportMissingSound(name, reason)
-    warn("[Hardcore] Missing sound '" .. tostring(name) .. "': " .. tostring(reason))
+    warn("Missing sound '" .. tostring(name) .. "': " .. tostring(reason))
 end
 
 local function getAssetFunction()
@@ -264,7 +263,6 @@ tick2 = tick2()
 tick2 = tick2 - now
 str17 = str17(tick2)
 v3.Text = "Done! Took: " .. str17
--- Report failed Roblox audio assets without interrupting the rest of the script.
 local ContentProvider = game:GetService("ContentProvider")
 local checkedSounds = setmetatable({}, {__mode = "k"})
 local function checkSoundAsset(sound)
@@ -601,7 +599,7 @@ instance6 = instance6(v15, "LA_The Garden")
 function PreloadSounds(arg, arg2)
     local soundsFolder = game:GetService("ReplicatedStorage"):FindFirstChild("Sounds")
     if not soundsFolder then
-        warn("[Hardcore] Cannot preload sound '" .. tostring(arg) .. "': ReplicatedStorage.Sounds is missing")
+        warn("Cannot preload sound '" .. tostring(arg) .. "': ReplicatedStorage.Sounds is missing")
         return
     end
 
@@ -665,44 +663,20 @@ function num(arg)
     local mainGame = initiator and initiator:FindFirstChild("Main_Game")
 
     if not mainGame then
-        warn("[Hardcore] Main_Game caption module is unavailable")
+        warn("Main_Game caption module is unavailable")
         return
     end
 
     local ok, module = pcall(require, mainGame)
     if not ok or type(module) ~= "table" or type(module.caption) ~= "function" then
-        warn("[Hardcore] Could not load Main_Game.caption: " .. tostring(module))
+        warn("Could not load Main_Game.caption: " .. tostring(module))
         return
     end
 
     local captionOK, captionError = pcall(module.caption, tostring(arg), true, 4)
     if not captionOK then
-        warn("[Hardcore] Caption failed: " .. tostring(captionError))
+        warn("Caption failed: " .. tostring(captionError))
     end
-end
-
--- Show runtime errors in the game's caption UI as well as the developer console.
-do
-    local ScriptContext = game:GetService("ScriptContext")
-    local reportingError = false
-
-    ScriptContext.Error:Connect(function(message, stackTrace, sourceScript)
-        if reportingError then
-            return
-        end
-
-        reportingError = true
-        local errorText = tostring(message)
-        if sourceScript and sourceScript.Name then
-            errorText = "[" .. sourceScript.Name .. "] " .. errorText
-        end
-
-        warn("[Hardcore] Runtime error: " .. errorText)
-        pcall(function()
-            num("ERROR: " .. errorText)
-        end)
-        reportingError = false
-    end)
 end
 function ChangeStyle(arg, arg2)
     local name
@@ -752,7 +726,6 @@ function ChangeStyle(arg, arg2)
         end
     end
 end
--- Update the specific Eyes vein decal.
 do
     local ReplicatedStorage = game:GetService("ReplicatedStorage")
     local eyesFolder = ReplicatedStorage:WaitForChild("Misc"):WaitForChild("Eyes")
@@ -785,6 +758,8 @@ game.ReplicatedStorage.GameData.LatestRoom.Changed:Connect(function(value)
     end
     if value == 49 then
         message2("The Library", "rbxassetid://1835274270")
+    if value == 55 then
+        message2("Jeff's Shop", "rbxassetid://9044413402")
     elseif 64 < value then
         if workspace.CurrentRooms[value]:FindFirstChild("Assets"):FindFirstChild("Bed_Infirmary") and value < 80 then
             Sound = str11
