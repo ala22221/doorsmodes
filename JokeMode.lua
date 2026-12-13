@@ -34,10 +34,19 @@ end)
 -- Gareed
 task.spawn(function()
     while true do
-        task.wait(60)
+        task.wait(180)
         latestroom.Changed:Wait()
 
         loadstring(game:HttpGet("https://raw.githubusercontent.com/ala22221/Entities/refs/heads/main/Gareed.lua"))()
+    end
+end)
+-- Door Lurkah
+task.spawn(function()
+    while true do
+        task.wait(240)
+        latestroom.Changed:Wait()
+
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/ala22221/Entities/refs/heads/main/DoorLurkah.lua"))()
     end
 end)
 
